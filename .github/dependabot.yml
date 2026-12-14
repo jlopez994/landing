@@ -1,5 +1,5 @@
-# PRs mensuales agrupados por ecosistema: uno con minor+patch y otro con el resto (majors);
-# la seguridad llega agrupada y sin esperar al mes.
+# PRs mensuales agrupados por ecosistema, solo minor+patch: este repo no prueba los PRs, así que
+# los majors se hacen a mano, por campañas. La seguridad llega agrupada y sin esperar al mes.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -10,13 +10,15 @@ updates:
       default-days: 7
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # Sin majors de versión: este repo no prueba los PRs. Los update-types de ignore no frenan la
+      # seguridad (dependabot-core, IgnoreCondition#ignored_versions: return versions if security_updates_only)
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       menores:
         patterns: ["*"]
         update-types: [minor, patch]
-      mayores:
-        patterns: ["*"]
-        update-types: [major]
       seguridad:
         applies-to: security-updates
         patterns: ["*"]
@@ -28,13 +30,15 @@ updates:
       default-days: 7
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # Sin majors de versión: este repo no prueba los PRs. Los update-types de ignore no frenan la
+      # seguridad (dependabot-core, IgnoreCondition#ignored_versions: return versions if security_updates_only)
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       menores:
         patterns: ["*"]
         update-types: [minor, patch]
-      mayores:
-        patterns: ["*"]
-        update-types: [major]
       seguridad:
         applies-to: security-updates
         patterns: ["*"]
